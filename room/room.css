@@ -112,3 +112,8 @@ kbd{font:600 .72em/1 "Familjen Grotesk",sans-serif;margin-left:6px;padding:2px 5
 #big,#fh,#sh{aspect-ratio:28/27}
 #big{height:min(94vh,50vw)}#fh{right:-2vw;height:min(84vh,56vw)}
 @media(max-width:760px){#big{height:min(48vh,90vw)}#fh{height:min(38vh,92vw);right:-4vw}#sh{height:min(34vh,90vw)}#select .sl{margin-top:-30px}}
+
+/* arriving: the room fades up as you step in from the door */
+#arrive{position:fixed;inset:0;z-index:20;background:#e9d9c0;opacity:0;pointer-events:none;transition:opacity .9s ease-out}
+.sel #arrive{opacity:1;transition:none}
+.out #top{opacity:0;pointer-events:none}#top{transition:opacity .5s}
