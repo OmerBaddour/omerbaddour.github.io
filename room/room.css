@@ -117,3 +117,54 @@ kbd{font:600 .72em/1 "Familjen Grotesk",sans-serif;margin-left:6px;padding:2px 5
 #arrive{position:fixed;inset:0;z-index:20;background:#e9d9c0;opacity:0;pointer-events:none;transition:opacity .9s ease-out}
 .sel #arrive{opacity:1;transition:none}
 .out #top{opacity:0;pointer-events:none}#top{transition:opacity .5s}
+
+/* about, contact and courses: his words are the main thing, so they get the room */
+#sheet[data-k=computer] .bb,#sheet[data-k=phone] .bb,#sheet[data-k=courses] .bb{width:min(1080px,63vw);max-height:92vh;padding:clamp(24px,3.4vw,54px);font-size:clamp(21px,1.95vw,33px);line-height:1.42;right:clamp(12px,2.4vw,40px)}
+#sheet[data-k=computer] h2,#sheet[data-k=phone] h2,#sheet[data-k=courses] h2{font-size:clamp(38px,4.6vw,78px);line-height:1;margin-bottom:.45em}
+#sheet[data-k=computer] .bb p,#sheet[data-k=phone] .bb p{margin-bottom:.8em}
+#sheet[data-k=computer] #sh,#sheet[data-k=phone] #sh,#sheet[data-k=courses] #sh{height:min(82vh,44vw);left:-5vw}
+.lk{align-items:center}.lk button,.lk a{font:inherit;font-weight:700;font-size:.82em}.lk button{padding:9px 18px;background:var(--pop)}
+.cs{list-style:none;padding:0;margin:0 0 1em;columns:2;column-gap:32px;font-size:.74em;line-height:1.35}.cs li{break-inside:avoid;padding:5px 0}#sheet[data-k=courses] h3{font:400 .95em/1.2 var(--dg);margin:.9em 0 .4em}
+.bk1.rd{background:#2a3f8f;border-color:#1c2c6b;color:#fff3dc}.bk1.su{background:#8f3a2a;border-color:#6b2718;color:#fff3dc}
+/* ---------- phones ---------- */
+#top button{white-space:nowrap}.touch #hint .k,#hint .t{display:none}.touch #hint .t{display:inline}
+@media(max-width:820px){
+  #top{inset:calc(10px + env(safe-area-inset-top)) 10px auto;gap:8px;align-items:flex-start}#hint{padding:9px 12px;line-height:1.25;border-radius:12px}#top button{min-height:44px;padding:0 13px;font-size:15px}#top>div{gap:6px}
+  .focus #hint{display:none}
+  /* the title card keeps the top half, he keeps the bottom, and the button sits over him where a thumb is */
+  #card{left:0;right:0;top:calc(62px + env(safe-area-inset-top));bottom:0;max-width:none;padding:0 14px;transform:translateX(-40px)}#card.on{transform:none}
+  #card h2{font-size:min(var(--fs,10.6vw),54px);line-height:1.08;letter-spacing:.01em;-webkit-text-stroke-width:8px;padding:4px;rotate:-2deg;transform-origin:0 50%}
+  #card p{margin:6px 0 10px 4px;font-size:16px;rotate:-2deg}#card div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}#card div:has(span:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #card div span{padding:7px 9px;font-size:14px;line-height:1.15}#card div span b{font-size:min(6.2vw,32px)}#hint{min-width:0;flex:0 1 auto}#top>div{flex:none}.focus #top{z-index:8}
+  #card q{margin:10px 0 0;font-size:16.5px;height:auto;min-height:4.4em;max-width:none;padding:10px 13px;border-width:3px;border-radius:15px}
+  #card .cont{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;margin:0;min-height:56px;font-size:19px;text-align:center}
+  #fh{right:0;left:0;margin:auto;height:min(43svh,92vw);max-width:100vw}
+  /* pick a version */
+  .vsel{gap:16px;padding:14px}.vsel h2{font-size:min(8.4vw,46px);-webkit-text-stroke-width:9px}.vsel>div{gap:12px;width:min(520px,92vw)}.vsel button{width:auto;flex:1 1 0;min-width:0;padding:18px 14px;font-size:16.5px;line-height:1.3;border-width:4px}.vsel b{font-size:min(5.3vw,27px);margin-bottom:8px}.vsel button.sel{translate:0 -5px;scale:1.02;box-shadow:0 8px 0 var(--ink)}
+  /* about, contact, courses: a full-width page, with him looking over the top of it */
+  #sheet .bb,#sheet[data-k=computer] .bb,#sheet[data-k=phone] .bb,#sheet[data-k=courses] .bb{left:0;right:0;top:auto;bottom:0;margin:0;width:100%;transform:none;border-radius:24px 24px 0 0;border-width:4px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));font-size:19px;line-height:1.45;animation:up .35s cubic-bezier(.2,1.1,.4,1);overscroll-behavior:contain}
+  #sheet[data-k=computer] .bb,#sheet[data-k=phone] .bb{max-height:calc(100svh - 236px)}#sheet[data-k=books] .bb,#sheet[data-k=net] .bb,#sheet[data-k=courses] .bb{max-height:calc(100svh - 72px)}
+  #sheet[data-k=computer] h2,#sheet[data-k=phone] h2,#sheet[data-k=courses] h2,.bb h2{font-size:min(10vw,44px);line-height:1.05;margin-bottom:12px}.bb>.x{position:sticky;top:0;z-index:2}
+  #sheet[data-k=computer] #sh,#sheet[data-k=phone] #sh{left:0;right:0;margin:auto;bottom:auto;top:calc(100svh - min(var(--bh,60svh),100svh - 236px) - 236px);height:262px}#sheet[data-k=courses] #sh{display:none}
+  .em{font-size:min(4.35vw,19px);overflow-wrap:normal;white-space:nowrap}.lk{gap:12px}.lk button,.lk a{font-size:17px}.lk button{min-height:46px}.cs{columns:1;font-size:17px}.cs li{padding:7px 0;border-bottom:1px solid #1b122622}#sheet[data-k=courses] h3{font-size:20px}
+  /* readers */
+  .pnav button{min-height:44px}.krow{gap:2px}
+}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+/* the map: on a phone it fills the screen from top to bottom, and starts zoomed so a fingertip is accurate enough */
+@media(max-width:560px){.mapr .hold{width:100vw;justify-content:center}.mq{border-inline:0;border-radius:0;flex-wrap:nowrap}.mr{border-inline:0;border-radius:0;gap:8px}.mc{border:0}.mq b{font-size:25px;display:block;margin:0}.ctry{font-size:17px}.mr .res{flex:1 0 100%;font-size:16px}.mr .row{display:flex;gap:7px;width:100%}.mr .row button{flex:0 0 auto;min-width:46px;padding:0 12px;font-size:16px;white-space:nowrap}.mr .row .zl{flex:1 1 auto;min-width:0}}
+/* phones on their side */
+@media(max-height:500px) and (min-width:561px){#top button{min-height:40px}#card{top:8px;bottom:auto;left:14px;right:auto;max-width:56vw;padding:0}#card h2{font-size:min(5.4vw,42px);-webkit-text-stroke-width:8px;padding:2px 6px}#card p{margin:2px 0 6px 8px;font-size:14px;padding:2px 10px}#card div{display:flex;margin-left:8px;gap:6px}#card div span{padding:4px 9px;font-size:13px}#card div span b{font-size:21px}#card q{margin:8px 0 0 8px;height:auto;min-height:3.1em;padding:7px 12px;font-size:15px;border-width:3px;max-width:400px}#card .cont{position:relative;left:auto;right:auto;bottom:auto;margin:8px 0 0 8px;min-height:44px;font-size:16px;width:auto}#fh{left:auto;right:0;margin:0;height:min(92svh,42vw)}
+  #sheet .bb,#sheet[data-k=computer] .bb,#sheet[data-k=phone] .bb,#sheet[data-k=courses] .bb,#sheet[data-k=books] .bb,#sheet[data-k=net] .bb{left:auto;right:10px;top:8px;bottom:auto;transform:none;width:min(66vw,760px);max-height:calc(100svh - 16px);padding:16px 20px;font-size:17px;border-radius:18px;border-width:4px}#sheet h2,#sheet[data-k=computer] h2,#sheet[data-k=phone] h2,#sheet[data-k=courses] h2{font-size:28px;margin-bottom:8px}#sheet #sh,#sheet[data-k=computer] #sh,#sheet[data-k=phone] #sh{left:-3vw;right:auto;margin:0;top:auto;bottom:0;height:min(88svh,40vw)}
+  .vsel{gap:10px}.vsel h2{font-size:28px;margin-bottom:4px;-webkit-text-stroke-width:8px}.vsel>div{width:min(620px,88vw);gap:14px}.vsel button{width:auto;flex:1 1 0;padding:12px 18px;font-size:16px}.vsel b{font-size:23px;margin-bottom:4px}.vsel i{margin-top:6px}.vsel button.sel{translate:0 -3px;scale:1.02;box-shadow:0 6px 0 var(--ink)}}
+
+/* on a phone the map is twice as tall as it is wide: swipe it sideways, tap to drop a pin */
+.pan .mc{aspect-ratio:auto;height:min(54svh,460px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-block:4px solid var(--ink)}.pan .mc::-webkit-scrollbar{display:none}.pan .mc canvas{position:static;display:block;height:100%;width:auto;aspect-ratio:360/142;touch-action:pan-x}.pan .mpop{inset:0 auto 0 0;width:100%}.pan .row [data-z],.pan .row .zl{display:none}.pan .row .nx{flex:1!important}
+@media(max-width:820px){.rtop .segs button,.segs button{min-height:36px}}
+
+@media(max-width:820px){.rtop .pg{white-space:nowrap}.rtop{gap:6px}.touch .edge{opacity:0}.rtop button{padding:0 11px}}
+@media(max-width:380px){.rtop button{padding:0 8px;font-size:14px}#top button{padding:0 9px;font-size:14px}#hint{font-size:13px}#card q{font-size:15.5px;min-height:4.2em}#fh{height:min(38svh,88vw)}}
+#top>div{flex:none}
+@media(max-width:820px) and (orientation:portrait){#fh{bottom:calc(38px + env(safe-area-inset-bottom))}}
+@media(max-height:500px) and (min-width:561px){.mr{flex-wrap:nowrap;min-height:54px;padding:6px 12px}.mq{min-height:54px;padding:6px 14px}.mr .res{font-size:14px;line-height:1.2;flex:1 1 0;min-width:0}.mr .row{display:flex;gap:6px;flex:none}.mr .row button{white-space:nowrap;padding:0 11px;font-size:14px;min-width:0;min-height:40px}.mapr .hold{width:min(94vw,max(480px,calc((100svh - 134px)*2.535)));justify-content:flex-end;padding-bottom:6px}
+  #top>div{align-items:flex-start}.games{top:60px;bottom:auto}.games h2{font-size:22px;margin:0 0 4px}.games button{padding:6px 14px;min-height:0;margin-bottom:6px;line-height:1.2}.games button b{font-size:16px}#ofx{z-index:3}.focus #top{z-index:8}}

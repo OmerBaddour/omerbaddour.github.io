@@ -20,13 +20,13 @@ const Post = (() => {
     vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
     void main(){vec3 c=texture2D(t,v).rgb;if(rad>.002){vec3 s=vec3(0.);for(int i=0;i<8;i++)s+=texture2D(t,(v-.5)*(1.-rad*float(i)/8.)+.5).rgb;c=s/8.;}
       float z=texture2D(d,v).r;vec4 q=ip*vec4(vec3(v,z)*2.-1.,1.);float dist=-q.z/q.w;
-      float a=mix(1.,texture2D(ao,v).r,aoK);c*=mix(vec3(a),vec3(pow(a,.7),a,a),.4);
+      float a=mix(1.,texture2D(ao,v).r,aoK);{vec4 zq=ip*vec4(vec3(v,texture2D(d,v).r)*2.-1.,1.);a=mix(a,1.,smoothstep(12.,18.,-zq.z/zq.w));}c*=mix(vec3(a),vec3(pow(a,.7),a,a),.4);
       vec3 l1=texture2D(b1,v).rgb,l2=texture2D(b2,v).rgb;float co=dof*smoothstep(.35,3.2,abs(dist-foc));c=mix(c,mix(l1,l2,.35),co*.9);
       c+=(max(l1-.75,0.)*.6+max(l2-.55,0.)*.9)*bl;c*=ex;c=mix(aces(c*.95),clamp(c*.9/(1.+max(max(c.r,max(c.g,c.b))*.9-.85,0.)*.55),0.,1.),toon);
       float g=dot(c,vec3(.3,.59,.11));c=mix(c,c*c*(3.-2.*c),.1*(1.-toon));c=mix(vec3(g),c,1.0);
       c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));gl_FragColor=vec4(clamp(c,0.,1.),1.);}`);
-  const finM = sh({ t: null, n: null, d: null, m: null, ip: new THREE.Matrix4(), px: new THREE.Vector2(), st: 1, time: 0, fr: 0, ol: 0, cell: 2, ctr: new THREE.Vector2(.5, .5), iv: new THREE.Matrix4(), rad: 0, A: new THREE.Color(), B: new THREE.Color(), I: new THREE.Color(), W: new THREE.Color(), asp: 1, dpr: 1, flash: 0, gm: 1 }, `
-    uniform sampler2D t,n,d,m;uniform mat4 ip,iv;uniform vec2 px,ctr;uniform float rad,time,fr,ol,cell,asp,dpr,flash;uniform int st,gm;uniform vec3 A,B,I,W;
+  const finM = sh({ t: null, n: null, d: null, m: null, bt: null, ip: new THREE.Matrix4(), px: new THREE.Vector2(), st: 1, time: 0, fr: 0, ol: 0, cell: 2, ctr: new THREE.Vector2(.5, .5), iv: new THREE.Matrix4(), rad: 0, A: new THREE.Color(), B: new THREE.Color(), I: new THREE.Color(), W: new THREE.Color(), asp: 1, dpr: 1, flash: 0, gm: 1 }, `
+    uniform sampler2D t,n,d,m,bt;uniform mat4 ip,iv;uniform vec2 px,ctr;uniform float rad,time,fr,ol,cell,asp,dpr,flash;uniform int st,gm;uniform vec3 A,B,I,W;
     float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.545);}
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     float D(vec2 u){vec4 q=ip*vec4(vec3(u,texture2D(d,u).r)*2.-1.,1.);return -q.z/q.w;}
@@ -52,7 +52,7 @@ const Post = (() => {
       if(rad>.004){vec2 q=(v-.5)*vec2(asp,1.);float an=atan(q.y,q.x),r=length(q),ln=step(.86,h(vec2(floor(an*46.),floor(time*14.))))*smoothstep(.30+.25*h(vec2(floor(an*46.),3.)),.75,r)*smoothstep(.5,.0,abs(fract(an*46.)-.5));c=mix(c,vec3(1.,.98,.92),ln*min(1.,rad*16.));}
       if(st==4){float z=D(u),l=dot(c,vec3(.3,.59,.11));vec2 hp=mat2(.86,.5,-.5,.86)*gl_FragCoord.xy/dpr/5.5;float rr=clamp((.40-l)*1.5,0.,.46)*step(z,40.)*step(texture2D(n,u).r+texture2D(n,u).g+texture2D(n,u).b,2.9);c=mix(c,c*vec3(.66,.58,.72),smoothstep(.06,-.06,length(fract(hp)-.5)-rr)*.8);float e=max(edge(u,px*dpr*.75),edge(u+px*dpr*.4,px*dpr*.75))*mix(1.,.5,smoothstep(3.,8.,z));c=mix(c,vec3(.10,.063,.125),e*.94);}
       if(ol>.001||fr>.001){float me=texture2D(m,u).r,rg=0.,rs=0.;float R=mix(3.,11.,fr)*dpr;for(int i=0;i<20;i++){float a=float(i)*.314;vec2 o=vec2(cos(a),sin(a));rg=max(rg,texture2D(m,u+o*px*R).r);rs=max(rs,texture2D(m,u+o*px*(R+7.*dpr)+vec2(-6.,7.)*px*dpr).r);}
-        vec2 q=(u-ctr)*vec2(asp,1.);float an=atan(q.y,q.x),ry=step(0.,sin(an*13.+time*.7+sin(length(q)*3.)*.0));vec3 bg=mix(A,B,ry);{float rr=length(q);bg=mix(bg,mix(B,vec3(1.,.95,.75),.5),smoothstep(.02,.0,abs(fract(rr*1.4-time*.22)-.5)-.03)*.35*step(.25,rr));}vec2 hp=mat2(.86,.5,-.5,.86)*u/px/dpr/11.;bg=mix(bg,I,(1.-step(.34*smoothstep(.62,1.25,length(q)),length(fract(hp)-.5)))*.55);
+        vec3 bg=texture2D(bt,v).rgb;
         vec3 z=mix(bg,I,rs);z=mix(z,vec3(1.,.985,.94),rg);z=mix(z,c,me);c=mix(c,z,step(.5,fr)*1.+0.);if(fr<.5){vec3 Y=vec3(1.,.82,.22);float ha=0.;for(int j=1;j<7;j++){float q=float(j)/6.;for(int i=0;i<10;i++){float a=float(i)*.628+q*2.;ha+=texture2D(m,u+vec2(cos(a),sin(a))*px*dpr*34.*q).r*(1.15-q);}}ha=clamp(ha/22.,0.,1.);if(gm==0)c=mix(c,Y,clamp(ol*1.4,0.,1.)*rg*(1.-me));if(gm==1){c=mix(c,Y,ol*rg*(1.-me)*.75);c+=Y*ha*(1.-me)*ol*.95;}if(gm==2){c+=Y*ha*(1.-me)*ol*.34;c=mix(c,c*1.12+Y*.15,me*ol);}}}
       c=mix(c,vec3(1.,.98,.93),flash);
       if(st==1){c+=(h(gl_FragCoord.xy+fract(time)*91.)-.5)*.028;}
@@ -83,7 +83,7 @@ const Post = (() => {
     const bl = (src, a, b, w, h, k = 1) => { blurM.uniforms.t.value = src.texture; blurM.uniforms.o.value.set(k / w, 0); pass(blurM, b); blurM.uniforms.t.value = b.texture; blurM.uniforms.o.value.set(0, k / h); pass(blurM, a); };
     bl(rt.s, rt.b1, rt.b1t, W / 4, H / 4); bl(rt.b1, rt.b1, rt.b1t, W / 4, H / 4, 1.4); bl(rt.b1, rt.b2, rt.b2t, W / 12, H / 12); bl(rt.b2, rt.b2, rt.b2t, W / 12, H / 12, 1.6);
     g.t.value = rt.s.texture; g.ao.value = rt.a2.texture; g.b1.value = rt.b1.texture; g.b2.value = rt.b2.texture; g.d.value = rt.s.depthTexture; g.ip.value.copy(ip); g.aoK.value = st.ao; g.bl.value = st.bloom; g.ex.value = st.exposure; g.dof.value = st.normals ? 0 : o.dof; g.foc.value = o.foc; g.rad.value = o.rad; g.toon.value = st.toon ? 1 : 0; pass(gradeM, rt.g);
-    const [ink, w] = inkOf(st); u.t.value = rt.g.texture; u.n.value = rt.n.texture; u.d.value = rt.s.depthTexture; u.m.value = rt.m.texture; u.ip.value.copy(ip); u.iv.value.copy(cam.matrixWorld); u.rad.value = o.rad; u.px.value.set(1 / W, 1 / H); u.st.value = st.id; u.time.value = o.t; u.fr.value = o.fr; u.ol.value = o.ol; u.cell.value = Math.max(2, Math.round(1.6 * o.dpr)); u.dpr.value = o.dpr; u.asp.value = W / H; u.ctr.value.copy(o.ctr); u.flash.value = o.flash; u.gm.value = o.gm;
+    const [ink, w] = inkOf(st); u.t.value = rt.g.texture; u.n.value = rt.n.texture; u.d.value = rt.s.depthTexture; u.m.value = rt.m.texture; u.ip.value.copy(ip); u.iv.value.copy(cam.matrixWorld); u.rad.value = o.rad; u.px.value.set(1 / W, 1 / H); u.st.value = st.id; u.time.value = o.t; u.fr.value = o.fr; u.ol.value = o.ol; u.cell.value = Math.max(2, Math.round(1.6 * o.dpr)); u.dpr.value = o.dpr; u.asp.value = W / H; u.ctr.value.copy(o.ctr); u.flash.value = o.flash; u.gm.value = o.gm; u.bt.value = o.bt || null;
     raw(u.A.value, st.burst[0]); raw(u.B.value, st.burst[1]); raw(u.I.value, ink); raw(u.W.value, w); pass(finM, null);
   }
   return { size, render };
