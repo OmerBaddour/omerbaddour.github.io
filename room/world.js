@@ -187,7 +187,7 @@ const WIN = { z: .35, w: 4.3, y0: .5, y1: 2.95 }, SKY = { x: .1, z: -.35, w: 5.6
     for (const q of [z0, z1]) mesh(rbox(w + .16, .34, .08, .02), SP.trim, x, H + .12, q); for (const q of [x0, x1]) mesh(rbox(.08, .34, d, .02), SP.trim, q, H + .12, z); for (const q of [-1.5, -.5, .5, 1.5]) mesh(rbox(.05, .07, d, .01), SP.trim, x + q * w / 5, H + .1, z); for (const q of [-1, 1]) mesh(rbox(w, .07, .05, .01), SP.trim, x, H + .1, z + q * d / 6); }
   /* crown and wall panels */
   for (const z of [-Z + .05, Z - .05]) mesh(rbox(X * 2, .14, .1, .04), SP.trim, 0, H - .07, z); for (const x of [-X + .05, X - .05]) mesh(rbox(.1, .14, Z * 2, .04), SP.trim, x, H - .07, 0);
-  for (const q of [-1, 1]) mesh(rbox(X - .66, .16, .05, .012), SP.trim, q * (X + .66) / 2, .08, Z - .02); mesh(rbox(.05, .16, Z * 2, .012), SP.trim, X - .02, .08, 0);
+  for (const q of [-1, 1]) mesh(rbox(X - .87, .16, .05, .012), SP.trim, q * (X + .87) / 2, .08, Z - .02); mesh(rbox(.05, .16, Z * 2, .012), SP.trim, X - .02, .08, 0);
   const frame = (x, y, w, h, z, ry) => { const g = group(x, y, z, ry); for (const q of [-1, 1]) { mesh(rbox(w, .035, .02, .008), SP.trim, 0, q * h / 2, .01, g, { cast: false }); mesh(rbox(.035, h, .02, .008), SP.trim, q * w / 2, 0, .01, g, { cast: false }); } };
   for (const x of [-3.55, -1.95, -.35, 1.25, 2.9]) frame(x, .52, 1.35, .6, -Z, 0); for (const x of [-3.4, -1.7, 1.7, 3.4]) { frame(x, .52, 1.4, .6, Z, PI); frame(x, 1.95, 1.4, 1.9, Z, PI); }
   for (const x of [1.35, 2.95]) frame(x, 1.95, 1.4, 1.9, -Z, 0);
@@ -210,9 +210,9 @@ const WIN = { z: .35, w: 4.3, y0: .5, y1: 2.95 }, SKY = { x: .1, z: -.35, w: 5.6
   mesh(rbox(.62, .07, WIN.w + .3, .02), SP.dark, -X + .2, WIN.y0 - .02, WIN.z);
   block(-X + .26, WIN.z, .54, WIN.w + .3);
   // door, seen from inside in first person
-  const d = group(0, 0, Z - .03, PI), dw = S('#efe5d4', .5), dg = S('#d9ccb8', .6); HOT_DOOR.g = d; for (const q of [-1, 1]) mesh(rbox(.1, 2.4, .16, .02), SP.trim, q * .61, 1.2, -.03, d); mesh(rbox(1.32, .12, .16, .02), SP.trim, 0, 2.34, -.03, d);
-  /* the leaf hangs on a hinge; hall.js draws it and the corridor outside, which is only there while you arrive */
-  const leaf = new THREE.Group(), hall = new THREE.Group(); leaf.position.set(-.55, 0, 0); d.add(leaf); scene.add(hall); Object.assign(HOT_DOOR, { leaf, hall, Z }); Hall.build(Hall.cfg('marble'));
+  const d = group(0, 0, Z - .03, PI), leaf = new THREE.Group(), leaf2 = new THREE.Group(), fix = new THREE.Group(), hall = new THREE.Group(); d.add(leaf, leaf2, fix); scene.add(hall);
+  /* two leaves on hinges, the fixed arch above them, and the landing, which is only there while you arrive. hall.js draws them all */
+  Object.assign(HOT_DOOR, { g: d, leaf, leaf2, fix, hall, Z, swing(a) { leaf.rotation.y = -a; leaf2.rotation.y = a; } }); Hall.build(Hall.cfg('home'));
 }
 
 /* outside the window: painted by source/paint_view.py. Sky at the back, clouds drifting across it, the city in front of them */
@@ -281,7 +281,7 @@ function plant(x, y, z, s, n, pot = SP.pot, wide = 1, up = 0) {
   const lv = []; for (let i = 0; i < n; i++) { const p = group(0, .26, 0, i * 2.4, g), l = mesh(leaf, SP.leaf, 0, 0, .03, p); const k = i / n; l.rotation.x = .15 + k * .95; l.scale.set((1.35 - k * .5) * wide, 1.35 - k * .5, 1.35 - k * .5); if (up) l.rotation.x *= up; lv.push(l); l.userData.r = l.rotation.x; }
   const bd = bendy(g, x, z); lv.forEach(l => { l.parent.rotation.order = 'XZY'; }); TICK.push((t, dt) => { const b = bd(dt); lv.forEach((l, i) => { l.parent.rotation.x = b[0]; l.parent.rotation.z = b[1]; l.rotation.x = l.userData.r + Math.sin(t * .9 + i * 1.7) * .025; }); }); return g;
 }
-plant(1.1, 0, 3.15, 1.25, 13, S('#efe7da', .8), .55, .55); block(1.1, 3.2, .45, .4);
+plant(1.55, 0, 3.22, 1.25, 13, S('#efe7da', .8), .55, .55); block(1.55, 3.25, .45, .4);
 { // two hung from the ceiling, clear of the desk and the pianist
   const trail = (x, y, z, n, L, pot, hang) => { const g = group(x, y, z); mesh(cyl(.13, .09, .17), pot, 0, .085, 0, g); if (hang) for (let i = 0; i < 3; i++) { const a = i * 2.09, c = new THREE.LineCurve3(V3(Math.cos(a) * .125, .16, Math.sin(a) * .125), V3(0, ROOM.h - y, 0)); mesh(new THREE.TubeGeometry(c, 1, .0045, 5), SP.dark, 0, 0, 0, g, { cast: false }); } const G = []; seed = 5 + n; const lf = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(.035, .012, .042, .05, 0, .085); s.bezierCurveTo(-.042, .05, -.035, .012, 0, 0); return new THREE.ShapeGeometry(s, 5); })(); for (let i = 0; i < n; i++) { const a = i * 2.4 + rnd(), l = L * (.45 + rnd() * .6), r = .13 + rnd() * .06, c = new THREE.CatmullRomCurve3([V3(Math.cos(a) * .05, .16, Math.sin(a) * .05), V3(Math.cos(a) * r, .20, Math.sin(a) * r), V3(Math.cos(a) * (r + .05), .20 - l * .45, Math.sin(a) * (r + .05)), V3(Math.cos(a + .3) * (r + .03), .20 - l, Math.sin(a + .3) * (r + .03))]); G.push(new THREE.TubeGeometry(c, 12, .0045, 5)); const m = Math.round(5 + l * 15); for (let k = 0; k < m; k++) { const p = c.getPoint((k + .5) / m); if (Math.hypot(p.x, p.z) < .165 && p.y < .19) continue; const q = lf.clone(); q.rotateX(2.2 + rnd() * .7); q.rotateY(a + PI / 2 + (k % 2 ? 1 : -1) * 1.1 + rnd()); q.scale(1.15, 1.15, 1.15); q.translate(p.x, p.y, p.z); G.push(q); } } const v = mesh(merged(G), SP.leaf, 0, 0, 0, g); const bd = bendy(v, x, z, 1.1); TICK.push((t, dt) => { const b = bd(dt); v.rotation.z = Math.sin(t * .7 + x) * .012 + b[1]; v.rotation.x = Math.sin(t * .55 + z) * .012 + b[0]; }); return g; };
   const cr = S('#efe7da', .8); trail(-4.24, 2.05, -3.2, 11, .9, cr, true); trail(1.64, 2.3, -2.84, 9, .62, SP.pot, true); }
