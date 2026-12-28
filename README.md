@@ -1,43 +1,26 @@
-# https://omerbaddour.github.io
+# omerbaddour.github.io
 
-## Tools to Generate Content
+My personal website: a painted 3D room you can walk around. Knock on the door at https://omerbaddour.github.io
 
-- [MacDown](https://macdown.uranusjr.com/): Markdown to dirty, unformatted HTML
-- [HTML Cleaner](https://html-cleaner.com/): dirty, unformatted HTML to clean, unformatted HTML
-- [HTML Formatter](https://www.freeformatter.com/html-formatter.html): clean, unformatted HTML to clean, formatted HTML
-- Free media
-	- [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page)
-	- [Unsplash](https://unsplash.com/)
-	- [Favicon](http://onlinefavicon.com/)
-- [Chess game embedding](https://pgn4web.sourceforge.io/board-generator.html)
-- [Google Docs to Markdown](https://workspace.google.com/marketplace/app/docs_to_markdown/700168918607)
+## How it is built
 
-## Original Website Template and License
+Plain JavaScript and [three.js](https://threejs.org/), with no build step. GitHub Pages serves this repository as it is.
 
-[Editorial](https://html5up.net/editorial) hosted on [HTML5 UP](https://html5up.net/) by [@ajlkn](https://twitter.com/ajlkn)
+- `index.html`: the front page
+- `room/`: the room, its contents and its sounds
+- `images/`: the tab icon and the picture shown when the link is shared
 
-Free for personal and commercial use under the [CCA 3.0 license](https://html5up.net/license)
+To run it locally, serve this folder and open http://127.0.0.1:8765:
 
-### Description and Credits
+```
+python3 -m http.server 8765
+```
 
-_Say hello to Editorial, a blog/magazine-ish template built around a toggleable "locking"  
-sidebar (scroll down to see what I mean) and an accordion-style menu. Not the usual landing  
-page/portfolio affair you'd expect to see at HTML5 UP, but I figured for my 41st (!!!)  
-template I'd change it up a little. Enjoy :)_
+## Credits
 
-_Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
-you can use for pretty much whatever._
-
-(* = not included)
-
-AJ  
-[aj@lkn.io](https://aj.lkn.io/) | [@ajlkn](https://twitter.com/ajlkn)
-\
-\
-\
-Credits:
-- [Demo Images](https://unsplash.com/)
-- [Icons](https://fontawesome.com/)
-- Other:
-	- [jQuery](https://jquery.com/)
-	- [Responsive Tools](https://github.com/ajlkn/responsive-tools)
+- Paintings: Claude Monet, public domain
+- Recorded sounds: [Kenney](https://kenney.nl/) (CC0) and "Book paper pages assorted" from pdsounds.org (public domain)
+- Math in the essays: [KaTeX](https://katex.org/)
+- Donut photo: [Elisa Kerschbaumer](https://unsplash.com/photos/930meLGrSEg) on Unsplash
+- Cross-serial dependencies diagram: [Christian Nassif-Haynes](https://commons.wikimedia.org/w/index.php?curid=28274222), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Figures in the music essay: [Musical Composition with Stochastic Context-Free Grammars](https://hal.inria.fr/hal-01257155/document), Salim Perchy and Gerardo Sarria
